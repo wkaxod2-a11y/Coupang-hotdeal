@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>⚡ 실시간 마감임박 쿠팡특가</title>
+<style>
+  :root{
+    --bg:#f1f3f7; --card:#ffffff; --ink:#0f1b2d; --ink2:#39465a; --muted:#7d8b9d;
+    --line:#e4e9f0; --panel:#f4f6fa; --red:#f5333f; --red2:#ff6a5c; --navy:#12293f;
+    --badge-bg:#fdeee0; --badge-ink:#b35c22; --chip:#ffffff; --shadow:0 1px 2px rgba(16,29,48,.05), 0 8px 22px rgba(16,29,48,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1117; --card:#161d26; --ink:#eef3f9; --ink2:#c3cdda; --muted:#8e9cae;
+      --line:#232d39; --panel:#1b242f; --navy:#dfe8f3; --chip:#161d26; --shadow:0 1px 2px rgba(0,0,0,.4);
+      --badge-bg:#3a2a1d; --badge-ink:#f0b283;
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased;
+    padding:18px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:560px; margin:0 auto;}
+  @media (min-width:820px){
+    html[data-wide] .wrap{max-width:1080px;}
+    html[data-wide] .list{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  }
+
+  /* header */
+  .head{display:flex; align-items:flex-start; gap:10px;}
+  .head h1{
+    margin:0; font-size:18px; line-height:1.34; font-weight:800; letter-spacing:-.5px; flex:1;
+    display:flex; gap:6px; align-items:flex-start;
+  }
+  .head h1 .bolt{font-size:19px; line-height:1.2; transform:translateY(1px);}
+  .refresh{
+    flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:0;
+    background:radial-gradient(circle at 35% 30%, #ff6b5f, #ef2f3c 70%);
+    box-shadow:0 6px 16px rgba(239,47,60,.38);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .refresh:active{transform:scale(.92);}
+  .refresh svg{width:21px; height:21px; stroke:#fff; stroke-width:2.4; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+  .refresh.spin svg{animation:spin .7s ease;}
+  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+  .sub{margin:12px 0 0; color:var(--ink2); font-size:14px; font-weight:600; letter-spacing:-.2px;}
+  .stamp{margin:5px 0 0; color:var(--muted); font-size:12.5px; letter-spacing:-.1px;}
+
+  /* chips */
+  .chips{
+    display:flex; gap:8px; margin:16px -16px 4px; padding:0 16px 4px;
+    overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto; appearance:none; cursor:pointer;
+    padding:8px 15px; border-radius:999px; font-size:13.5px; font-weight:700; letter-spacing:-.2px;
+    border:1.5px solid var(--line); background:var(--chip); color:var(--ink2);
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+    font-family:inherit;
+  }
+  .chip b{font-weight:800; opacity:.75; margin-left:3px; font-size:12.5px;}
+  .chip.on{background:var(--navy); border-color:var(--navy); color:#fff;}
+  @media (prefers-color-scheme: dark){ .chip.on{color:#0d1117;} }
+
+  /* cards */
+  .list{display:flex; flex-direction:column; gap:14px; margin-top:14px;}
+  .card{
+    background:var(--card); border-radius:18px; padding:15px 14px 14px;
+    border:1px solid var(--line); box-shadow:var(--shadow);
+  }
+  .top{display:flex; gap:12px; align-items:flex-start;}
+  .thumb{
+    flex:0 0 92px; width:92px; height:92px; border-radius:12px; overflow:hidden;
+    background:#fff; border:1px solid var(--line);
+  }
+  .thumb img{width:100%; height:100%; object-fit:contain; display:block;}
+  .meta{flex:1; min-width:0; padding-top:1px;}
+  .badge{
+    display:inline-block; padding:3px 9px; border-radius:7px; font-size:11.5px; font-weight:800;
+    background:var(--badge-bg); color:var(--badge-ink); letter-spacing:-.2px; margin-bottom:6px;
+  }
+  .name{
+    margin:0 0 7px; font-size:15.5px; font-weight:700; line-height:1.36; letter-spacing:-.45px; color:var(--ink);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .price{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;}
+  .pct{color:var(--red); font-size:20px; font-weight:900; letter-spacing:-.8px;}
+  .now{color:var(--ink); font-size:19px; font-weight:900; letter-spacing:-.7px;}
+  .was{color:var(--muted); font-size:13px; font-weight:600; text-decoration:line-through; letter-spacing:-.2px;}
+
+  .bar-box{background:var(--panel); border-radius:12px; padding:11px 12px 10px; margin:12px 0 0;}
+  .bar-head{display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700; color:var(--ink2);}
+  .bar-head .down{color:var(--red); font-weight:900; letter-spacing:-.3px;}
+  .bar{position:relative; height:9px; border-radius:999px; margin:9px 0 7px;
+    background:linear-gradient(90deg,#38c172 0%,#a7cf3e 28%,#f5c22c 52%,#f9912b 74%,#ef3b34 100%);}
+  .bar .track-hi{position:absolute; inset:0 0 0 auto; width:6px; background:var(--panel); border-radius:999px;}
+  .knob{
+    position:absolute; top:50%; width:15px; height:15px; border-radius:50%; background:#fff;
+    border:3px solid #12293f; transform:translate(-50%,-50%);
+    box-shadow:0 1px 3px rgba(0,0,0,.25);
+  }
+  .bar-ends{display:flex; justify-content:space-between; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:-.2px;}
+  .bar-ends span:last-child{color:var(--ink2); font-weight:700;}
+
+  .ship{margin:10px 0 0; font-size:12.8px; font-weight:600; color:var(--ink2); letter-spacing:-.3px;}
+  .ship .dot{color:var(--muted); margin:0 5px;}
+
+  .acts{display:flex; gap:9px; margin-top:12px;}
+  .linkrow{margin-top:9px;}
+  .linkrow input{
+    width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid var(--line);
+    background:var(--panel); color:var(--ink2); font-size:12.5px; font-family:inherit;
+    -webkit-user-select:text; user-select:text; letter-spacing:-.2px;
+  }
+  .linkrow .hint{display:block; margin-top:5px; font-size:11.5px; color:var(--muted); font-weight:600; letter-spacing:-.2px;}
+  .buy{
+    flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:7px;
+    height:48px; border-radius:13px; text-decoration:none;
+    background:linear-gradient(180deg,#ff5b4d,#f02f3c); color:#fff;
+    font-size:15.5px; font-weight:800; letter-spacing:-.4px;
+    box-shadow:0 5px 14px rgba(240,47,60,.26);
+  }
+  .buy:active{transform:translateY(1px);}
+  .copy{
+    flex:0 0 88px; height:48px; border-radius:13px; border:1.5px solid var(--line); background:var(--card);
+    color:var(--ink2); font-size:14px; font-weight:800; letter-spacing:-.3px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:4px; font-family:inherit;
+  }
+  .copy:active{background:var(--panel);}
+
+  .foot{margin:22px 0 0; color:var(--muted); font-size:11.5px; line-height:1.6; letter-spacing:-.2px;}
+  .foot strong{color:var(--ink2); font-weight:700;}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom)); transform:translate(-50%,14px);
+    background:#12293f; color:#fff; font-size:13.5px; font-weight:700; letter-spacing:-.2px;
+    padding:11px 18px; border-radius:999px; opacity:0; pointer-events:none;
+    transition:opacity .22s ease, transform .22s ease; z-index:50; max-width:86vw; text-align:center;
+    box-shadow:0 10px 26px rgba(0,0,0,.28);
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+  .empty{padding:40px 0; text-align:center; color:var(--muted); font-size:14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1><span class="bolt">⚡</span><span>피클이 알려주는 실시간 마감임박 쿠팡특가</span></h1>
+    <button class="refresh" id="refresh" aria-label="새로고침">
+      <svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.8 4.2v4.6h-4.6"/></svg>
+    </button>
+  </div>
+
+  <p class="sub" id="sub">생필품·주방·식품·가전·뷰티 20개 · 할인 폭 순</p>
+  <p class="stamp" id="stamp">2026-12-08 20:45 기준 · 가격·재고는 실시간으로 바뀝니다</p>
+
+  <div class="chips" id="chips"></div>
+  <div class="list" id="list"></div>
+
+  <p class="foot">
+    <strong>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong><br>
+    표시된 가격은 2026-12-08 20:45에 쿠팡에서 확인한 값이고, 쿠폰·카드 할인에 따라 결제 금액은 달라질 수 있어요.
+  </p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STAMP = "2026-12-08 20:45";
+const CAT = {life:"생활·주방", food:"식품", tech:"가전·IT", beauty:"뷰티"};
+
+const ITEMS = [
+  {id:"p01", cat:"life", badge:"핫딜 · 주방용품", name:"코멧 싱크대 배수구 거름망, 500개", was:15700, now:4490, pct:71, reviews:21408, ship:"무료배송 · 내일(9일) 도착", img:"images/p01.jpg", url:"https://link.coupang.com/a/jjySYkXVsq"},
+  {id:"p02", cat:"life", badge:"핫딜 · 주방용품", name:"헤인느 올스텐 자동 물빠짐 수세미 거치대, 스텐, 1개", was:59900, now:8800, pct:85, reviews:4005, ship:"내일(9일) 도착", img:"images/p02.png", url:"https://link.coupang.com/a/jjyWaECgO4"},
+  {id:"p03", cat:"life", badge:"핫딜 · 주방용품", name:"달팽이리빙 퀴진드마망 실리콘 싱크대 물막이", was:20000, now:9500, pct:52, reviews:11546, ship:"내일(9일) 도착", img:"images/p03.jpg", url:"https://link.coupang.com/a/jjyXR1cIjQ"},
+  {id:"p04", cat:"life", badge:"핫딜 · 주방용품", name:"코멧 키친 스테인레스 찜기 소형, 22.5cm, 1개", was:8900, now:3540, pct:60, reviews:7435, ship:"무료배송 · 내일(9일) 도착", img:"images/p04.jpg", url:"https://link.coupang.com/a/jjyZjxf1fo"},
+  {id:"p05", cat:"life", badge:"핫딜 · 주방용품", name:"엔젤쿡 다용도 양면 스텐도마, 혼합색상, 1개", was:49000, now:19900, pct:59, reviews:8653, ship:"내일(9일) 도착", img:"images/p05.jpg", url:"https://link.coupang.com/a/jjy0QTks7U"},
+
+  {id:"p06", cat:"food", badge:"로켓 · 식품", name:"비비고 사골곰탕, 500g, 10개", was:16800, now:10500, pct:37, reviews:204044, ship:"무료배송 · 내일(9일) 도착", img:"images/p06.jpg", url:"https://link.coupang.com/a/jjy1XCReZo"},
+  {id:"p07", cat:"food", badge:"로켓 · 식품", name:"해표 콩기름 식용유, 1.5L, 2개", was:15000, now:9680, pct:35, reviews:439424, ship:"무료배송 · 내일(9일) 도착", img:"images/p07.png", url:"https://link.coupang.com/a/jjy3hHJL8m"},
+  {id:"p08", cat:"food", badge:"로켓 · 식품", name:"유동 황도 슬라이스 통조림, 400g, 6개", was:14880, now:7280, pct:51, reviews:21145, ship:"무료배송 · 내일(9일) 도착", img:"images/p08.png", url:"https://link.coupang.com/a/jjy4NsttLw"},
+  {id:"p09", cat:"food", badge:"로켓 · 식품", name:"동원 꽁치, 300g, 4개", was:19920, now:13530, pct:32, reviews:44916, ship:"무료배송 · 내일(9일) 도착", img:"images/p09.jpg", url:"https://link.coupang.com/a/jjy59NkiPY"},
+  {id:"p10", cat:"food", badge:"로켓 · 식품", name:"오뚜기3분 카레 매운맛, 200g, 15개", was:32700, now:17400, pct:46, reviews:26180, ship:"무료배송 · 내일(9일) 도착", img:"images/p10.png", url:"https://link.coupang.com/a/jjy7s69vZA"},
+
+  {id:"p11", cat:"tech", badge:"핫딜 · 가전", name:"홈플래닛 초음파 가습기 4L, RD210/화이트", was:49500, now:23690, pct:52, reviews:51978, ship:"무료배송 · 내일(9일) 도착", img:"images/p11.jpg", url:"https://link.coupang.com/a/jjy8FvZSI8"},
+  {id:"p12", cat:"tech", badge:"로켓 · 가전", name:"필립스 보풀제거기, GC-026, 블루", was:25000, now:12820, pct:48, reviews:42963, ship:"무료배송 · 내일(9일) 도착", img:"images/p12.jpg", url:"https://link.coupang.com/a/jjy9XYqsCW"},
+  {id:"p13", cat:"tech", badge:"핫딜 · 디지털", name:"SUNGOD 헤어드라이기 블루라이트 케어 고출력 파워풍량", was:158000, now:24800, pct:84, reviews:12856, ship:"내일(9일) 도착", img:"images/p13.jpg", url:"https://link.coupang.com/a/jjzcEN1mtU"},
+  {id:"p14", cat:"tech", badge:"핫딜 · 가전", name:"크리썸 AI 스마트 케어 칫솔 살균기, CRE-A001", was:180000, now:19500, pct:89, reviews:15377, ship:"쿠폰할인 5일 남음 · 내일(9일) 도착", img:"images/p14.jpg", url:"https://link.coupang.com/a/jjzdZdWf3k"},
+  {id:"p15", cat:"tech", badge:"핫딜 · 가전", name:"제벤 디지털 마카롱 밥솥 2~3인용, EUR-RM300W", was:89000, now:32900, pct:63, reviews:3454, ship:"쿠폰할인 5일 남음 · 내일(9일) 도착", img:"images/p15.jpg", url:"https://link.coupang.com/a/jjzflTg6zl"},
+
+  {id:"p16", cat:"beauty", badge:"로켓 · 뷰티", name:"닥터지 레드 블레미쉬 시카 토너 200ml + 로션 150ml 2종 세트", was:60000, now:16510, pct:72, reviews:11864, ship:"와우쿠폰 5일 남음 · 무료배송 · 내일(9일) 도착", img:"images/p16.jpg", url:"https://link.coupang.com/a/jjzgGEtUTA"},
+  {id:"p17", cat:"beauty", badge:"로켓 · 뷰티", name:"일리윤 세라마이드 아토 로션, 175ml, 1개", was:18000, now:7900, pct:56, reviews:151571, ship:"무료배송 · 내일(9일) 도착", img:"images/p17.jpg", url:"https://link.coupang.com/a/jjzhYMrkC4"},
+  {id:"p18", cat:"beauty", badge:"핫딜 · 뷰티", name:"AHC 바이탈 골든 콜라겐 유스 토탈 케어 5종 세트", was:119600, now:24210, pct:79, reviews:20492, ship:"쿠폰할인 5일 남음 · 내일(9일) 도착", img:"images/p18.jpg", url:"https://link.coupang.com/a/jjzjc70awC"},
+  {id:"p19", cat:"beauty", badge:"로켓 · 뷰티", name:"라운드랩 1025 독도 앰플, 45g, 1개", was:28000, now:7500, pct:73, reviews:4326, ship:"무료배송 · 내일(9일) 도착", img:"images/p19.jpg", url:"https://link.coupang.com/a/jjzkA1jHJ6"},
+  {id:"p20", cat:"beauty", badge:"로켓 · 뷰티", name:"일리윤 히알루론 모이스춰 수분크림, 100ml", was:14900, now:8180, pct:45, reviews:72065, ship:"무료배송 · 내일(9일) 도착", img:"images/p20.jpg", url:"https://link.coupang.com/a/jjzlQJzggm"}
+];
+
+const won = n => n.toLocaleString('ko-KR') + "원";
+let active = "all";
+
+function count(cat){ return cat === "all" ? ITEMS.length : ITEMS.filter(i => i.cat === cat).length; }
+
+function renderChips(){
+  const cats = [["all","전체"],["life","생활·주방"],["food","식품"],["tech","가전·IT"],["beauty","뷰티"]];
+  document.getElementById('chips').innerHTML = cats.map(([k,label]) =>
+    `<button class="chip${active===k?' on':''}" data-cat="${k}">${label}<b>${count(k)}</b></button>`
+  ).join('');
+  document.querySelectorAll('.chip').forEach(b => b.onclick = () => { active = b.dataset.cat; renderChips(); render(); });
+}
+
+function card(it){
+  const pos = Math.max(8, Math.min(96, it.pct));
+  return `
+  <article class="card">
+    <div class="top">
+      <div class="thumb"><img src="${it.img}" alt="${it.name.replace(/"/g,'')}" loading="lazy"></div>
+      <div class="meta">
+        <span class="badge">${it.badge}</span>
+        <p class="name">${it.name}</p>
+        <div class="price">
+          <span class="pct">${it.pct}%</span>
+          <span class="now">${won(it.now)}</span>
+          <span class="was">${won(it.was)}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bar-box">
+      <div class="bar-head"><span>정가 대비 할인</span><span class="down">${it.pct}% ↓</span></div>
+      <div class="bar"><span class="knob" style="left:${pos}%"></span></div>
+      <div class="bar-ends"><span>정가 ${won(it.was)}</span><span>지금 ${won(it.now)}</span></div>
+    </div>
+
+    <p class="ship">${it.ship}<span class="dot">·</span>리뷰 ${it.reviews.toLocaleString('ko-KR')}개</p>
+
+    <div class="acts">
+      <a class="buy" href="${it.url}" target="_blank" rel="noopener">🛒 쿠팡 특가 보러가기</a>
+      <button class="copy" data-url="${it.url}">🔗 복사</button>
+    </div>
+    <div class="linkrow" hidden>
+      <input readonly value="${it.url}" aria-label="쿠팡 링크">
+      <span class="hint">주소를 길게 눌러 복사할 수 있어요</span>
+    </div>
+  </article>`;
+}
+
+function render(){
+  let list = ITEMS.slice();
+  if (active !== "all") list = list.filter(i => i.cat === active);
+  list.sort((a,b) => b.pct - a.pct);
+  const box = document.getElementById('list');
+  box.innerHTML = list.length ? list.map(card).join('') : `<p class="empty">이 카테고리는 준비 중이에요.</p>`;
+  box.querySelectorAll('.card').forEach(c => {
+    const btn = c.querySelector('.copy');
+    btn.onclick = () => copy(btn.dataset.url, c);
+  });
+  document.getElementById('sub').textContent =
+    `생필품·주방·식품·가전·뷰티 ${list.length}개 · 할인 폭 순`;
+}
+
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+}
+
+function copy(url, cardEl){
+  let done = false;
+  const ta = document.createElement('textarea');
+  ta.value = url; ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  try{ ta.focus(); ta.select(); done = document.execCommand('copy'); }catch(_){ done = false; }
+  document.body.removeChild(ta);
+
+  const row = cardEl.querySelector('.linkrow');
+  if (row){ row.hidden = false; const inp = row.querySelector('input'); try{ inp.focus(); inp.select(); }catch(_){} }
+  toast(done ? "쿠팡 링크를 복사했어요" : "아래 주소를 길게 눌러 복사해 주세요");
+}
+
+document.getElementById('refresh').onclick = (e) => {
+  const b = e.currentTarget;
+  b.classList.add('spin'); setTimeout(() => b.classList.remove('spin'), 720);
+  render();
+  toast(`기준 ${STAMP} · 가격·재고는 실시간으로 바뀌어요`);
+};
+
+renderChips();
+render();
+document.getElementById('stamp').textContent = `${STAMP} 기준 · 가격·재고는 실시간으로 바뀝니다`;
+</script>
+</body>
+</html>
