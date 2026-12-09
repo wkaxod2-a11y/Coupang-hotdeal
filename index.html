@@ -160,44 +160,44 @@
   </div>
 
   <p class="sub" id="sub">생필품·주방·식품·가전·뷰티 20개 · 할인 폭 순</p>
-  <p class="stamp" id="stamp">2026-12-09 12:15 기준 · 가격·재고는 실시간으로 바뀝니다</p>
+  <p class="stamp" id="stamp">2026-12-09 18:15 기준 · 가격·재고는 실시간으로 바뀝니다</p>
 
   <div class="chips" id="chips"></div>
   <div class="list" id="list"></div>
 
   <p class="foot">
     <strong>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong><br>
-    표시된 가격은 2026-12-09 12:15에 쿠팡에서 확인한 값이고, 쿠폰·카드 할인에 따라 결제 금액은 달라질 수 있어요.
+    표시된 가격은 2026-12-09 18:15에 쿠팡에서 확인한 값이고, 쿠폰·카드 할인에 따라 결제 금액은 달라질 수 있어요.
   </p>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const STAMP = "2026-12-09 12:15";
+const STAMP = "2026-12-09 18:15";
 const CAT = {life:"생활·주방", food:"식품", tech:"가전·IT", beauty:"뷰티"};
 
 const ITEMS = [
-  {id:"p01", cat:"life", badge:"핫딜 · 주방용품", name:"테인리스 솥 3 종 세트, 1세트", was:119000, now:16500, pct:86, reviews:4009, ship:"쿠폰할인 4일 남음 · 내일(목) 도착", img:"images/p01.jpg", url:"https://link.coupang.com/a/jkDlutzm8G"},
-  {id:"p02", cat:"life", badge:"핫딜 · 주방용품", name:"일상공감 똑순이 과일 돌려까기, 1세트", was:30200, now:7000, pct:76, reviews:2261, ship:"모레(금) 도착 예정 · 무료배송", img:"images/p02.png", url:"https://link.coupang.com/a/jkDTeETyXk"},
-  {id:"p03", cat:"life", badge:"로켓 · 주방용품", name:"코멧 키친 스테인레스 식기건조대 2단 화이트", was:35500, now:13700, pct:61, reviews:16653, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p03.jpg", url:"https://link.coupang.com/a/jkDnc1WNHw"},
-  {id:"p04", cat:"life", badge:"핫딜 · 주방용품", name:"스텐 밀폐용기 반찬통 세트 진공 밀폐용기, 1세트, 1000+1500+2000+2200+2800ml", was:99990, now:17900, pct:82, reviews:6701, ship:"내일(목) 도착", img:"images/p04.jpg", url:"https://link.coupang.com/a/jkDnZmz5SC"},
-  {id:"p05", cat:"life", badge:"핫딜 · 주방용품", name:"뮤즈템 스텐 양방향 다용도 만능채칼, 1개, 새틴 실버", was:27300, now:8850, pct:67, reviews:1511, ship:"내일(목) 도착", img:"images/p05.png", url:"https://link.coupang.com/a/jkDoMcLvAO"},
-  {id:"p06", cat:"food", badge:"핫딜 · 식품", name:"맛꾼 파손보상 촉촉쫄깃 맥반석 구운계란 찜질방, 30구, 1개", was:35000, now:9900, pct:71, reviews:23876, ship:"모레(금) 도착 예정 · 무료배송", img:"images/p06.jpg", url:"https://link.coupang.com/a/jkDqsy1DRk"},
-  {id:"p07", cat:"food", badge:"로켓 · 식품", name:"곰곰 아몬드와 호두 두유, 190ml, 24개", was:22050, now:9540, pct:56, reviews:45569, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p07.jpg", url:"https://link.coupang.com/a/jkDD6Zhq68"},
-  {id:"p08", cat:"food", badge:"로켓 · 식품", name:"스팸 클래식, 200g, 9개", was:49440, now:24000, pct:51, reviews:165268, ship:"내일(목) 도착 · 무료배송", img:"images/p08.jpg", url:"https://link.coupang.com/a/jkDrST5604"},
-  {id:"p09", cat:"food", badge:"로켓 · 식품", name:"동원참치 라이트 스탠다드, 85g, 8개", was:22400, now:13370, pct:40, reviews:414214, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p09.jpg", url:"https://link.coupang.com/a/jkDEPnv6iG"},
-  {id:"p10", cat:"food", badge:"로켓 · 식품", name:"안성탕면 125g, 40개", was:26010, now:16010, pct:38, reviews:473574, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p10.jpg", url:"https://link.coupang.com/a/jkDtT16OnA"},
-  {id:"p11", cat:"tech", badge:"핫딜 · 계절가전", name:"HanilMedical 탄소열선 고급 전기요 HL-D205(25), 북극곰, M (100 x 180cm)", was:79500, now:17900, pct:77, reviews:79923, ship:"쿠폰할인 4일 남음 · 내일(목) 도착", img:"images/p11.jpg", url:"https://link.coupang.com/a/jkDFxi7VrE"},
-  {id:"p12", cat:"tech", badge:"핫딜 · 디지털", name:"필립스 무선 ENC노이즈캔슬링 블루투스 이어폰, TAT1109, 화이트", was:99000, now:19800, pct:80, reviews:16990, ship:"내일(목) 도착 · 무료배송", img:"images/p12.jpg", url:"https://link.coupang.com/a/jkDvqIKGxU"},
-  {id:"p13", cat:"tech", badge:"로켓 · 디지털", name:"삼성전자 갤럭시 스마트태그2 위치 추적기 EI-5600, 블랙, 1개", was:36300, now:22700, pct:37, reviews:10459, ship:"내일(목) 도착 · 무료배송", img:"images/p13.jpg", url:"https://link.coupang.com/a/jkDxbA0OIe"},
-  {id:"p14", cat:"tech", badge:"로켓 · 디지털", name:"신지모루 O PD 65W GaN 3포트 초고속 접지 충전기, 블랙, 1개", was:54900, now:22900, pct:58, reviews:10528, ship:"내일(목) 도착 · 무료배송", img:"images/p14.jpg", url:"https://link.coupang.com/a/jkDGkQpIPI"},
-  {id:"p15", cat:"tech", badge:"핫딜 · 디지털", name:"AMSKY 홈캠 가정용 CCTV 카메라 실내용 WiFi 2K 초고화질 360도 회전, GW-C10 화이트", was:108000, now:19900, pct:81, reviews:5293, ship:"쿠폰할인 4일 남음 · 내일(목) 도착", img:"images/p15.png", url:"https://link.coupang.com/a/jkDG6XFdNQ"},
-  {id:"p16", cat:"beauty", badge:"핫딜 · 뷰티", name:"참존 탑클래스 리프팅 듀오 스킨 + 에멀전 세트, 1세트", was:50000, now:15460, pct:69, reviews:9052, ship:"내일(목) 도착 예정 · 무료배송", img:"images/p16.jpg", url:"https://link.coupang.com/a/jkDOZMlcya"},
-  {id:"p17", cat:"beauty", badge:"핫딜 · 뷰티", name:"센텔리안24 마데카크림 타이트 리프팅, 50ml, 2개", was:76000, now:17900, pct:76, reviews:21344, ship:"내일(목) 도착 예정 · 무료배송", img:"images/p17.png", url:"https://link.coupang.com/a/jkDPMDuQ2v"},
-  {id:"p18", cat:"beauty", badge:"핫딜 · 뷰티", name:"리엑셀 달팽이 콜라겐 마스크팩 시트, 미백20장+주름20장 총 40장, 1개", was:86000, now:17900, pct:79, reviews:15084, ship:"내일(목) 도착 예정 · 무료배송", img:"images/p18.jpg", url:"https://link.coupang.com/a/jkDQvHz3ZI"},
-  {id:"p19", cat:"beauty", badge:"로켓 · 뷰티", name:"닥터지 블랙 스네일 크림 듀오, 50ml, 2개", was:54000, now:22800, pct:57, reviews:96432, ship:"내일(목) 도착 · 무료배송", img:"images/p19.jpg", url:"https://link.coupang.com/a/jkDRerIuia"},
-  {id:"p20", cat:"beauty", badge:"로켓 · 뷰티", name:"웰라쥬 리얼 히알루로닉 블루 앰플, 100ml, 1개", was:28000, now:17450, pct:37, reviews:27126, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p20.jpg", url:"https://link.coupang.com/a/jkDR1eJFtI"}
+  {id:"p01", cat:"life", badge:"로켓 · 주방용품", name:"코멧 싱크대 배수구 거름망, 500개", was:15700, now:4490, pct:71, reviews:21433, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p01.jpg", url:"https://link.coupang.com/a/jk3fxFJy9I"},
+  {id:"p02", cat:"life", badge:"핫딜 · 주방용품", name:"스펀라이트 꽃모양 스크럽 양면 주방 수세미, 1개, 10개입", was:45000, now:6900, pct:84, reviews:2178, ship:"내일(목) 도착", img:"images/p02.jpg", url:"https://link.coupang.com/a/jk3ghSnnQO"},
+  {id:"p03", cat:"life", badge:"핫딜 · 주방용품", name:"헤인느 올스텐 자동 물빠짐 수세미 거치대, 1개, 스텐", was:59900, now:8800, pct:85, reviews:4015, ship:"내일(목) 도착", img:"images/p03.png", url:"https://link.coupang.com/a/jk3g1JEuu4"},
+  {id:"p04", cat:"life", badge:"핫딜 · 주방용품", name:"달팽이리빙 퀴진드마망 실리콘 씽크대 물막이, 크림화이트, 1개", was:20000, now:9500, pct:52, reviews:11568, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p04.jpg", url:"https://link.coupang.com/a/jk3hRicbxA"},
+  {id:"p05", cat:"life", badge:"로켓 · 주방용품", name:"코멧 키친 스테인레스 찜기 소형, 22.5cm, 1개", was:8900, now:3540, pct:60, reviews:7456, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p05.jpg", url:"https://link.coupang.com/a/jk3iy2Bqc8"},
+  {id:"p06", cat:"food", badge:"핫딜 · 제철과일", name:"[올더제주] 제주 새콤달콤 햇 노지감귤, 1개, 10kg 중대과(L/2L)", was:80900, now:9900, pct:87, reviews:2305, ship:"12/16(수) 도착 예정 · 무료배송", img:"images/p06.png", url:"https://link.coupang.com/a/jk3jfHxIei"},
+  {id:"p07", cat:"food", badge:"로켓 · 식품", name:"비비고 사골곰탕, 500g, 10개", was:16800, now:11000, pct:34, reviews:204200, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p07.jpg", url:"https://link.coupang.com/a/jk3jWgN1Ea"},
+  {id:"p08", cat:"food", badge:"로켓 · 식품", name:"유동 황도 슬라이스 통조림, 400g, 6개", was:14880, now:7280, pct:51, reviews:21184, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p08.jpg", url:"https://link.coupang.com/a/jk3kLnaDwi"},
+  {id:"p09", cat:"food", badge:"로켓 · 식품", name:"해표 콩기름 식용유, 1.5L, 2개", was:15000, now:9680, pct:35, reviews:439777, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p09.png", url:"https://link.coupang.com/a/jk3lvuqRK8"},
+  {id:"p10", cat:"food", badge:"핫딜 · 식품", name:"삼육두유 검은콩&칼슘 검은콩두유 파우치, 190ml, 40개", was:28000, now:19390, pct:30, reviews:89797, ship:"모레(금) 도착 예정 · 무료배송", img:"images/p10.jpg", url:"https://link.coupang.com/a/jk3mdYqiPY"},
+  {id:"p11", cat:"tech", badge:"로켓 · 계절가전", name:"홈플래닛 초음파 가습기 4L, RD210/화이트", was:49500, now:23690, pct:52, reviews:52002, ship:"내일(목) 도착 · 무료배송", img:"images/p11.jpg", url:"https://link.coupang.com/a/jk3mTRXz8m"},
+  {id:"p12", cat:"tech", badge:"핫딜 · 생활가전", name:"필립스 보풀제거기, GC-026, 블루", was:25000, now:11900, pct:52, reviews:42992, ship:"쿠폰할인 · 내일(목) 도착", img:"images/p12.jpg", url:"https://link.coupang.com/a/jk3nHszLNc"},
+  {id:"p13", cat:"tech", badge:"핫딜 · 생활가전", name:"SUNGOD 헤어 드라이기 블루라이트 케어 고출력 2000W, 그레이, STL-8568", was:158000, now:24800, pct:84, reviews:12883, ship:"내일(목) 도착 · 무료배송", img:"images/p13.jpg", url:"https://link.coupang.com/a/jk3o4PWkGi"},
+  {id:"p14", cat:"tech", badge:"핫딜 · 주방가전", name:"제벤 디지털 마카롱 밥솥 2~3인용, EUR-RM300W, 화이트", was:89000, now:32900, pct:63, reviews:3457, ship:"쿠폰할인 4일 남음 · 내일(목) 도착", img:"images/p14.jpg", url:"https://link.coupang.com/a/jk3pMtYW6u"},
+  {id:"p15", cat:"tech", badge:"핫딜 · 계절가전", name:"누아트 충전식 양면발열 휴대용 듀얼 마그네틱 C타입 손난로 6000mAh, 아이보리", was:39900, now:18000, pct:54, reviews:461, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p15.jpg", url:"https://link.coupang.com/a/jk3qwRkXiS"},
+  {id:"p16", cat:"beauty", badge:"로켓 · 뷰티", name:"온더바디 발을씻자 코튼 풋샴푸 레몬민트향, 385ml, 1개", was:11900, now:5000, pct:57, reviews:74874, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p16.jpg", url:"https://link.coupang.com/a/jk3rb5ZZRY"},
+  {id:"p17", cat:"beauty", badge:"로켓 · 뷰티", name:"롬앤 글래스팅 멜팅 립밤, 06 카야 피그, 3.5g, 1개", was:13000, now:7890, pct:39, reviews:32189, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p17.jpg", url:"https://link.coupang.com/a/jk3rS7hNSe"},
+  {id:"p18", cat:"beauty", badge:"로켓 · 뷰티", name:"스킨푸드 연어 다크서클 컨실러 크림 10g, 1호 살몬블루밍", was:9000, now:5450, pct:39, reviews:4987, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p18.jpg", url:"https://link.coupang.com/a/jk3te6gIUK"},
+  {id:"p19", cat:"beauty", badge:"로켓 · 뷰티", name:"롬앤 글래스팅 컬러 글로스, 01 피오니 발레, 1개", was:13000, now:7620, pct:41, reviews:15227, ship:"내일(목) 도착 · 와우 무료배송", img:"images/p19.jpg", url:"https://link.coupang.com/a/jk3uU10IHk"},
+  {id:"p20", cat:"beauty", badge:"핫딜 · 뷰티", name:"모발연구소 쿨링 스칼프 샴푸 브러쉬 실리콘 두피마사지, 애쉬그레이", was:30000, now:5400, pct:82, reviews:1662, ship:"내일(목) 도착", img:"images/p20.jpg", url:"https://link.coupang.com/a/jk3vBAZqY8"}
 ];
 
 const won = n => n.toLocaleString('ko-KR') + "원";
