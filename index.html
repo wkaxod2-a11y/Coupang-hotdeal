@@ -136,6 +136,27 @@
   }
   .copy:active{background:var(--panel);}
 
+  /* gift · contest banner */
+  .gift{
+    display:flex; align-items:center; gap:11px; text-decoration:none;
+    margin:14px 0 0; padding:12px 14px; border-radius:16px;
+    background:linear-gradient(135deg,#fff3e4,#ffe4c9);
+    border:1.5px solid #f6c897; color:#8a4b12;
+    box-shadow:0 4px 14px rgba(240,138,43,.16);
+    transition:transform .15s ease;
+  }
+  .gift:active{transform:translateY(1px);}
+  .gift .g-ico{font-size:21px; line-height:1;}
+  .gift .g-txt{flex:1; min-width:0;}
+  .gift .g-t{display:block; font-size:14.5px; font-weight:900; letter-spacing:-.45px;}
+  .gift .g-s{display:block; margin-top:2px; font-size:12px; font-weight:700; color:#a4622a; letter-spacing:-.3px;}
+  .gift .g-arrow{flex:0 0 auto; font-size:15px; font-weight:900; color:#ef7b2b;}
+  @media (prefers-color-scheme: dark){
+    .gift{background:linear-gradient(135deg,#3a2a1a,#2c2216); border-color:#5a4227; color:#f6cfa4; box-shadow:none;}
+    .gift .g-s{color:#d9a877;} .gift .g-arrow{color:#f0b26b;}
+  }
+  .gift.bottom{margin:18px 0 0;}
+
   .foot{margin:22px 0 0; color:var(--muted); font-size:11.5px; line-height:1.6; letter-spacing:-.2px;}
   .foot strong{color:var(--ink2); font-weight:700;}
 
@@ -162,8 +183,26 @@
   <p class="sub" id="sub">생필품·주방·식품·가전·뷰티 20개 · 할인 폭 순</p>
   <p class="stamp" id="stamp">2026-12-12 12:30 기준 · 가격·재고는 실시간으로 바뀝니다</p>
 
+  <a class="gift" href="./events/" id="gift-top">
+    <span class="g-ico">🎁</span>
+    <span class="g-txt">
+      <span class="g-t">마감임박 경품·공모전 모아보기</span>
+      <span class="g-s">이번 주에 닫히는 것만 · 무인증 응모 가능</span>
+    </span>
+    <span class="g-arrow">→</span>
+  </a>
+
   <div class="chips" id="chips"></div>
   <div class="list" id="list"></div>
+
+  <a class="gift bottom" href="./events/">
+    <span class="g-ico">🎁</span>
+    <span class="g-txt">
+      <span class="g-t">여기 다 봤으면, 경품도 받아가세요</span>
+      <span class="g-s">마감임박 경품·공모전만 모아봤어요</span>
+    </span>
+    <span class="g-arrow">→</span>
+  </a>
 
   <p class="foot">
     <strong>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong><br>
