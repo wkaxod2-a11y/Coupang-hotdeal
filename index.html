@@ -181,7 +181,7 @@
   </div>
 
   <p class="sub" id="sub">생필품·주방·식품·가전·뷰티 20개 · 할인 폭 순</p>
-  <p class="stamp" id="stamp">2026-12-13 12:00 기준 · 가격·재고는 실시간으로 바뀝니다</p>
+  <p class="stamp" id="stamp">2026-12-13 18:00 기준 · 가격·재고는 실시간으로 바뀝니다</p>
 
   <a class="gift" href="./events/" id="gift-top">
     <span class="g-ico">🎁</span>
@@ -206,37 +206,37 @@
 
   <p class="foot">
     <strong>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong><br>
-    표시된 가격은 2026-12-13 12:00에 쿠팡 파트너스 상품검색에서 확인한 정가·판매가이고, 쿠폰·카드 할인에 따라 결제 금액은 달라질 수 있어요.
+    표시된 가격은 2026-12-13 18:00에 쿠팡 파트너스 상품검색에서 확인한 정가·판매가이고, 쿠폰·카드 할인에 따라 결제 금액은 달라질 수 있어요.
   </p>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const STAMP = "2026-12-13 12:00";
+const STAMP = "2026-12-13 18:00";
 const CAT = {life:"생활·주방", food:"식품", tech:"가전·IT", beauty:"뷰티"};
 
 const ITEMS = [
-  {id:"p01", cat:"life", badge:"로켓 · 회전트레이", name:"디오벨러 높은턱 360도 회전 트레이, 1개, 투명", was:17900, now:7990, pct:55, reviews:325, rating:5.0, ship:"내일(월) 도착", img:"images/p01.png", url:"https://link.coupang.com/a/jrg6JHdSzQ"},
-  {id:"p02", cat:"life", badge:"로켓 · 키친타올걸이", name:"코멧 베이직 상부장 거치식 키친타올 걸이, 화이트, 1개", was:9900, now:4560, pct:53, reviews:1893, rating:5.0, ship:"내일(월) 도착", img:"images/p02.jpg", url:"https://link.coupang.com/a/jrhaeRzo5s"},
-  {id:"p03", cat:"life", badge:"로켓 · 행주걸이", name:"마지온 싱크대 무타공 스텐 행주걸이, 실버, 1개", was:17200, now:8600, pct:50, reviews:1028, rating:4.5, ship:"내일(월) 도착", img:"images/p03.png", url:"https://link.coupang.com/a/jrhbVwJdGm"},
-  {id:"p04", cat:"life", badge:"로켓 · 세탁세제", name:"피지 모락셀라 냄새제거 세탁세제 코튼향, 2.1L, 1개입, 1개", was:30900, now:15790, pct:48, reviews:38945, rating:5.0, ship:"내일(월) 도착", img:"images/p04.jpg", url:"https://link.coupang.com/a/jrhdtT0uJM"},
-  {id:"p05", cat:"life", badge:"로켓 · 액체세제", name:"액츠 퍼펙트 실내건조 드럼용 프레시 플로럴향 액상세제 본품, 3.2L, 1개", was:17900, now:10780, pct:39, reviews:87449, rating:5.0, ship:"내일(월) 도착", img:"images/p05.jpg", url:"https://link.coupang.com/a/jrhfhRCUFw"},
-  {id:"p06", cat:"food", badge:"로켓 · 커피스틱", name:"CONA 마일드로스트 원두커피스틱, 900mg, 150개입, 2개", was:54200, now:30000, pct:44, reviews:22785, rating:4.5, ship:"내일(월) 도착", img:"images/p06.jpg", url:"https://link.coupang.com/a/jrhg7u6gCq"},
-  {id:"p07", cat:"food", badge:"로켓 · 아메리카노", name:"조지아 크래프트 아메리카노, 470ml, 24개", was:46000, now:21070, pct:54, reviews:34786, rating:5.0, ship:"내일(월) 도착", img:"images/p07.jpg", url:"https://link.coupang.com/a/jrhiTlmCn6"},
-  {id:"p08", cat:"food", badge:"내일도착 · 과자세트", name:"사무실 과자 세트 10종+1 오뜨 쇼콜라 몽쉘 생크림 빅파이 마가렛트 카스타드 빈츠 촉촉한초코칩 쵸코하임 화이트하임 쿠크다스 소라과자, 1세트, 곽과자", was:40000, now:27800, pct:30, reviews:8862, rating:5.0, ship:"내일(월) 도착", img:"images/p08.jpg", url:"https://link.coupang.com/a/jrhkG7A7DU"},
-  {id:"p09", cat:"food", badge:"로켓프레시 · 고기만두", name:"비비고 얇은피 진한 고기만두 (냉동), 1.12kg, 2개", was:29960, now:18440, pct:38, reviews:28665, rating:5.0, ship:"내일(월) 도착", img:"images/p09.jpg", url:"https://link.coupang.com/a/jrhl92E5eu"},
-  {id:"p10", cat:"food", badge:"로켓프레시 · 왕교자", name:"비비고 왕교자 만두 (냉동), 315g, 1개", was:7980, now:4880, pct:38, reviews:291395, rating:5.0, ship:"내일(월) 도착", img:"images/p10.jpg", url:"https://link.coupang.com/a/jrhnTdm46K"},
-  {id:"p11", cat:"tech", badge:"로켓 · 무선마우스", name:"홈플래닛 저소음 조약돌 슬림디자인 무선마우스, HP-01, 베이지", was:13900, now:7290, pct:47, reviews:26851, rating:4.5, ship:"내일(월) 도착", img:"images/p11.jpg", url:"https://link.coupang.com/a/jrhpGG9EUm"},
-  {id:"p12", cat:"tech", badge:"로켓 · 미니가습기", name:"SUNGOD 미니 가습기 듀얼미스트 500ml 무소음 무선 무드등 가정용 차량용 사무실 탁상용, 화이트, J8", was:119000, now:18800, pct:84, reviews:7392, rating:4.5, ship:"내일(월) 도착", img:"images/p12.jpg", url:"https://link.coupang.com/a/jrhrDvqrGm"},
-  {id:"p13", cat:"tech", badge:"로켓 · 도킹보조배터리", name:"스피디 도킹 보조배터리, SPE-B2PA5GPQCP(C타입), 화이트", was:23000, now:6900, pct:70, reviews:19356, rating:4.5, ship:"내일(월) 도착", img:"images/p13.jpg", url:"https://link.coupang.com/a/jrhtudqoIC"},
-  {id:"p14", cat:"tech", badge:"로켓 · 블루투스스피커", name:"비파노 휴대용 생활방수 TWS 블루투스 스피커, 블랙, HB-01", was:129000, now:22800, pct:82, reviews:2952, rating:4.5, ship:"내일(월) 도착", img:"images/p14.png", url:"https://link.coupang.com/a/jrhvqzUKkK"},
-  {id:"p15", cat:"tech", badge:"로켓 · 전기주전자", name:"필립스 3000 시리즈 무선 전기 주전자, HD9318/00", was:45000, now:19690, pct:56, reviews:49280, rating:5.0, ship:"내일(월) 도착", img:"images/p15.jpg", url:"https://link.coupang.com/a/jrhxdRww0W"},
-  {id:"p16", cat:"beauty", badge:"로켓 · 마스크팩", name:"메디힐 데일리 솔루션 수분 진정 탄력 마스크팩 3종 세트, 30개입, 1개", was:45000, now:20250, pct:55, reviews:52774, rating:5.0, ship:"내일(월) 도착", img:"images/p16.png", url:"https://link.coupang.com/a/jrhyPs1ASy"},
-  {id:"p17", cat:"beauty", badge:"로켓 · 선블럭", name:"본트리 베리 에센스 선블럭 SPF50+ PA++++, 50ml, 2개", was:40000, now:13260, pct:66, reviews:62504, rating:4.5, ship:"내일(월) 도착", img:"images/p17.jpg", url:"https://link.coupang.com/a/jrhAv9xb3Y"},
-  {id:"p18", cat:"beauty", badge:"로켓 · 선크림", name:"닥터지 그린 마일드 업 선 플러스 SPF50+ PA++++, 35ml, 2개", was:48000, now:18610, pct:61, reviews:59449, rating:5.0, ship:"내일(월) 도착", img:"images/p18.png", url:"https://link.coupang.com/a/jrhCik1fwG"},
-  {id:"p19", cat:"beauty", badge:"로켓 · 선크림", name:"AHC 마스터즈 아쿠아 리치 선크림 SPF50+ PA++++, 30ml, 2개", was:24000, now:12400, pct:48, reviews:25006, rating:4.5, ship:"내일(월) 도착", img:"images/p19.jpg", url:"https://link.coupang.com/a/jrhD6M9z4u"},
-  {id:"p20", cat:"beauty", badge:"로켓 · 바디워시", name:"폴메디슨 시그니처 바디워시 화이트머스크향, 1.077L, 2개", was:59600, now:19490, pct:67, reviews:65393, rating:4.5, ship:"내일(월) 도착", img:"images/p20.jpg", url:"https://link.coupang.com/a/jrhFTeIbQa"}
+  {id:"p01", cat:"life", badge:"로켓 · 스텐밀폐세트", name:"스텐 밀폐용기 반찬통 세트 진공 밀폐용기, 1세트, 1000+1500+2000+2200+2800ml", was:99990, now:17800, pct:82, reviews:6781, rating:4.5, ship:"내일(월) 도착", img:"images/p01.jpg", url:"https://link.coupang.com/a/jrGDxz0ecK"},
+  {id:"p02", cat:"life", badge:"로켓 · 밀폐용기", name:"락앤락 비스프리 모듈러 정사각 밀폐용기, 1개입, 4개", was:41000, now:15900, pct:61, reviews:26239, rating:5, ship:"내일(월) 도착", img:"images/p02.jpg", url:"https://link.coupang.com/a/jrGFJsbyvs"},
+  {id:"p03", cat:"life", badge:"로켓 · 빨래건조대", name:"코멧 이동접이식 빨래건조대 특대형, 혼합색상, 1개", was:54900, now:24890, pct:54, reviews:32296, rating:4.5, ship:"내일(월) 도착", img:"images/p03.jpg", url:"https://link.coupang.com/a/jrGHGpBIvk"},
+  {id:"p04", cat:"life", badge:"로켓 · 텀블러", name:"오슬로 아웃백 트래블 텀블러, 아이보리, 500ml, 1개", was:57500, now:22500, pct:60, reviews:14827, rating:5, ship:"내일(월) 도착", img:"images/p04.jpg", url:"https://link.coupang.com/a/jrGJlLPTyu"},
+  {id:"p05", cat:"life", badge:"로켓 · 대용량텀블러", name:"투데이리빙 보온 보냉 스텐 핸들 텀블러 남녀공용 대용량 물병 손잡이 물통, 1개, 1200ml, 네이비", was:76490, now:15900, pct:79, reviews:585, rating:4.5, ship:"내일(월) 도착", img:"images/p05.png", url:"https://link.coupang.com/a/jrGLd1qsmG"},
+  {id:"p06", cat:"food", badge:"로켓프레시 · 새우볶음밥", name:"곰곰 새우 볶음밥 (냉동), 300g, 6개", was:21290, now:12590, pct:40, reviews:122542, rating:5, ship:"내일(월) 도착", img:"images/p06.jpg", url:"https://link.coupang.com/a/jrGNKdnxo4"},
+  {id:"p07", cat:"food", badge:"로켓프레시 · 계란볶음밥", name:"햇반 만능계란 볶음밥 (냉동), 400g, 2개", was:13160, now:6580, pct:50, reviews:6251, rating:5, ship:"내일(월) 도착", img:"images/p07.jpg", url:"https://link.coupang.com/a/jrGPp0oAM0"},
+  {id:"p08", cat:"food", badge:"로켓 · 참치캔", name:"사조참치 안심따개 살코기, 85g, 20개", was:44950, now:26100, pct:41, reviews:240961, rating:5, ship:"내일(월) 도착", img:"images/p08.png", url:"https://link.coupang.com/a/jrGRrvEttA"},
+  {id:"p09", cat:"food", badge:"로켓프레시 · 참치캔", name:"동원참치 라이트 스탠다드, 85g, 12개", was:33600, now:19320, pct:42, reviews:97302, rating:5, ship:"내일(월) 도착", img:"images/p09.jpg", url:"https://link.coupang.com/a/jrGTjtMFEG"},
+  {id:"p10", cat:"food", badge:"로켓 · 들기름김", name:"양반 들기름김, 4.5g, 20개", was:15990, now:7540, pct:52, reviews:148201, rating:5, ship:"내일(월) 도착", img:"images/p10.jpg", url:"https://link.coupang.com/a/jrGVgbHLIO"},
+  {id:"p11", cat:"tech", badge:"로켓 · 전기요", name:"듀플렉스 탄소열선 무자계 워셔블 전기요, 아이보리, SS(1050 x 1800 mm)", was:192000, now:52600, pct:72, reviews:2177, rating:5, ship:"내일(월) 도착", img:"images/p11.jpg", url:"https://link.coupang.com/a/jrGXvrEE9c"},
+  {id:"p12", cat:"tech", badge:"로켓 · 전기요", name:"HanilMedical 탄소열선 고급전기요 비숑 HL-203S(22), 그레이, M(100 x 180cm)", was:76300, now:25900, pct:66, reviews:6473, rating:4.5, ship:"내일(월) 도착", img:"images/p12.png", url:"https://link.coupang.com/a/jrGZsBfCgu"},
+  {id:"p13", cat:"tech", badge:"로켓 · 스마트워치", name:"DAICOO 다이코 통화가능 GPS 블루투스 스마트워치 42mm R8, 블랙, 4.2cm, GPS + 블루투스", was:96900, now:19900, pct:79, reviews:15104, rating:4.5, ship:"내일(월) 도착", img:"images/p13.jpg", url:"https://link.coupang.com/a/jrG08Ye6xg"},
+  {id:"p14", cat:"tech", badge:"로켓 · 블루투스키보드", name:"라이프썸 미니 블루투스 키보드(LFS-HA43) C타입 충전식 휴대용 3대기기 멀티 페어링 저소음, 실버, LFS-HA43, 제조사축", was:39900, now:19900, pct:50, reviews:1548, rating:4.5, ship:"내일(월) 도착", img:"images/p14.jpg", url:"https://link.coupang.com/a/jrG2UnkwbQ"},
+  {id:"p15", cat:"tech", badge:"로켓 · 블루투스키보드", name:"코시 베이직 블루투스 키보드, 실버, KB1352BT, 제조사축", was:26900, now:15900, pct:40, reviews:11044, rating:4.5, ship:"내일(월) 도착", img:"images/p15.jpg", url:"https://link.coupang.com/a/jrG4MyJi6S"},
+  {id:"p16", cat:"beauty", badge:"로켓 · 헤어세럼", name:"케라시스 어드밴스드 케라마이드 클리닉 헤어세럼, 70ml, 2개", was:37100, now:10590, pct:71, reviews:25076, rating:4.5, ship:"내일(월) 도착", img:"images/p16.jpg", url:"https://link.coupang.com/a/jrG6zgxFVA"},
+  {id:"p17", cat:"beauty", badge:"로켓 · 헤어오일", name:"하라즈 아르간 오일 헤어 세럼, 100ml, 1개", was:16900, now:5900, pct:65, reviews:10082, rating:5, ship:"내일(월) 도착", img:"images/p17.jpg", url:"https://link.coupang.com/a/jrG8xMPFUO"},
+  {id:"p18", cat:"beauty", badge:"로켓 · 헤어트리트먼트", name:"라입 R2 노워시 케라틴 헤어 트리트먼트 러블리, 250ml, 2개", was:36000, now:13900, pct:61, reviews:24253, rating:4.5, ship:"내일(월) 도착", img:"images/p18.jpg", url:"https://link.coupang.com/a/jrHaqN6QzR"},
+  {id:"p19", cat:"beauty", badge:"로켓 · 대용량핸드크림", name:"바세린 대용량 핸드크림 1+1 고보습 핸드로션 텐블랑, 2개, 500ml", was:30000, now:9400, pct:68, reviews:1423, rating:4.5, ship:"내일(월) 도착", img:"images/p19.jpg", url:"https://link.coupang.com/a/jrHcuBiaiG"},
+  {id:"p20", cat:"beauty", badge:"로켓 · 핸드크림", name:"메디플라워 퍼퓸 핸드크림 아망떼, 80g, 3개", was:13500, now:3600, pct:73, reviews:1779, rating:4.5, ship:"내일(월) 도착", img:"images/p20.jpg", url:"https://link.coupang.com/a/jrHemyDL9o"}
 ];
 
 const won = n => n.toLocaleString('ko-KR') + "원";
