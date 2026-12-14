@@ -118,6 +118,12 @@
   .wow b{font-weight:900;}
   .wow span{font-weight:700; opacity:.8;}
   @media (prefers-color-scheme: dark){ .wow{background:#1b2b47; color:#93b8ff;} }
+  .stock{
+    display:inline-flex; align-items:center; gap:4px; margin:6px 0 0;
+    padding:3px 9px; border-radius:8px; font-size:12px; font-weight:900; letter-spacing:-.3px;
+    background:#ffe9e7; color:#c81e1e;
+  }
+  @media (prefers-color-scheme: dark){ .stock{background:#4a1d1b; color:#ff9d94;} }
   .note{margin:11px 0 0; font-size:13px; font-weight:600; color:var(--ink2); line-height:1.42; letter-spacing:-.3px;}
 
   .ship{margin:10px 0 0; font-size:12.8px; font-weight:600; color:var(--ink2); letter-spacing:-.3px;}
@@ -191,7 +197,7 @@
   </div>
 
   <p class="sub" id="sub">골드박스 실시간 특가 20개 · 할인 폭 순</p>
-  <p class="stamp" id="stamp">2026-12-14 12:00 기준 · 골드박스 12/15 07:00경 종료 예정 · 가격·재고는 실시간으로 바뀝니다</p>
+  <p class="stamp" id="stamp">2026-12-14 18:00 기준 · 골드박스 12/15 07:00경 종료 예정 · 가격·재고는 실시간으로 바뀝니다</p>
 
   <a class="gift" href="https://wkaxod2-a11y.github.io/Coupang-hotdeal/events/" id="gift-top">
     <span class="g-ico">🎁</span>
@@ -216,37 +222,38 @@
 
   <p class="foot">
     <strong>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong><br>
-    표시된 가격은 2026-12-14 12:00에 쿠팡 골드박스 특가 페이지에서 확인한 정가·판매가이고, WOW 회원가는 로그인·쿠폰 조건에 따라 달라질 수 있어요.
+    표시된 가격은 2026-12-14 18:00에 쿠팡 골드박스 특가 페이지에서 확인한 정가·판매가이고, WOW 회원가는 로그인·쿠폰 조건에 따라 달라질 수 있어요.
   </p>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const STAMP = "2026-12-14 12:00";
+const STAMP = "2026-12-14 18:00";
+const ENDS = "12/15 07:00경";
 const CAT = {life:"생활·주방", food:"식품", tech:"가전·IT", beauty:"뷰티", kids:"완구·도서"};
 
 const ITEMS = [
-  {id:"p01", cat:"life", badge:"생활용품 · 골드박스", name:"코멧 순백 3겹 라벤더 바닐라 롤화장지, 30m, 30개입, 1개", was:19900, now:11990, pct:39, wow:10890, wowLabel:"WOW 할인가", wowPct:45, reviews:"9,999+", sold:"22%", ship:"내일(화) 도착", note:"3겹 두루마리 30롤 대용량, 10m당 133원꼴로 매일 쓰는 생활 필수템", img:"images/p01.jpg", url:"https://www.coupang.com/vp/products/261192458?itemId=816702952&vendorItemId=5077941266&lptag=AF2757752"},
-  {id:"p02", cat:"life", badge:"생활용품 · 골드박스", name:"르샤트라1802 인퓨전 초고농축 섬유유연제 피오니부케향 본품, 5.7L, 1개", was:36200, now:20700, pct:42, wow:12830, wowLabel:"WOW 할인가", wowPct:65, reviews:"9,999+", sold:"29%", ship:"내일(화) 도착", note:"5.7L 초대용량 리필형, 100ml당 225원 수준으로 내려가는 고농축 유연제", img:"images/p02.jpg", url:"https://www.coupang.com/vp/products/8367276124?itemId=16338439014&vendorItemId=83530330319&lptag=AF2757752"},
-  {id:"p03", cat:"life", badge:"생활용품 · 골드박스", name:"리큐 진한겔 하이브리드 드럼세탁기용 액상세제 플로럴 부케향 리필, 2.1L, 4개", was:35600, now:18900, pct:46, wow:11520, wowLabel:"WOW 할인가", wowPct:68, reviews:"9,999+", sold:"32%", ship:"내일(화) 도착", note:"드럼 전용 2.1L 리필 4개 묶음, WOW 기준 100ml당 137원꼴로 오래 쓰는 대용량 구성", img:"images/p03.jpg", url:"https://www.coupang.com/vp/products/7235489530?itemId=15028163821&vendorItemId=3116820081&lptag=AF2757752"},
-  {id:"p04", cat:"tech", badge:"가전디지털 · 골드박스", name:"프리티케어 무선 자동 물걸레 청소기 3in1 자동세척, WD01", was:389900, now:249900, pct:35, wow:199900, wowLabel:"WOW 할인가", wowPct:49, reviews:"287", sold:"73%", ship:"내일(화) 도착", note:"자동 물걸레 세척·3in1 무선 청소기, 20만원 아래로 내려온 골드박스 한정가(잔여 9개)", img:"images/p04.jpg", url:"https://www.coupang.com/vp/products/8879999311?itemId=25914851257&vendorItemId=92789801550&lptag=AF2757752"},
-  {id:"p05", cat:"life", badge:"홈/키친 · 골드박스", name:"아망떼 소울메이트 장모 극세사 침대패드, 마일드블루", was:58000, now:27900, pct:51, wow:22420, wowLabel:"WOW 할인가", wowPct:61, reviews:"4,008", sold:"84%", ship:"내일(화) 도착", note:"겨울용 장모 극세사 침대패드, 2만원 초반으로 겨울 침구 교체 비용 절감", img:"images/p05.jpg", url:"https://www.coupang.com/vp/products/6764152921?itemId=24495244207&vendorItemId=83070399129&lptag=AF2757752"},
-  {id:"p06", cat:"life", badge:"홈/키친 · 골드박스", name:"키루에 수납 정리함 고정형 서랍식 멀티박스, 투명", was:54600, now:24500, pct:55, wow:23000, wowLabel:"WOW 할인가", wowPct:58, reviews:"216", sold:"92%", ship:"내일(화) 도착", note:"서랍식 고정형 수납함, 판매 92% 진행된 마감 임박 상품", img:"images/p06.jpg", url:"https://www.coupang.com/vp/products/9789613822?itemId=29309725765&vendorItemId=96274965425&lptag=AF2757752"},
-  {id:"p07", cat:"life", badge:"홈/키친 · 골드박스", name:"해피콜 인덕션 이든 냄비 세트 3개, 스투키그린 (편수 18cm + 양수 20cm + 곰솥 24cm, 1세트)", was:423000, now:127000, pct:69, wow:84900, wowLabel:"WOW 할인가", wowPct:80, reviews:"853", sold:"20%", ship:"내일(화) 도착", note:"인덕션 겸용 3종 세트, 정가 42만원대가 8만원대로 내려온 신혼·이사 수요 추천템", img:"images/p07.jpg", url:"https://www.coupang.com/vp/products/6344348969?itemId=2168111099&vendorItemId=70166249441&lptag=AF2757752"},
-  {id:"p08", cat:"life", badge:"홈/키친 · 골드박스", name:"해피콜 플라즈마 IH 후라이팬, 28cm, 1개", was:122300, now:37900, pct:69, wow:24900, wowLabel:"WOW 할인가", wowPct:80, reviews:"9,999+", sold:"19%", ship:"내일(화) 도착", note:"플라즈마 코팅 IH 인덕션 겸용 28cm 프라이팬, 2만원대 후반", img:"images/p08.jpg", url:"https://www.coupang.com/vp/products/7104562512?itemId=26631927607&vendorItemId=3035606912&lptag=AF2757752"},
-  {id:"p09", cat:"life", badge:"홈/키친 · 골드박스", name:"윌리브 국산 304스텐 수저세트, 스마트샤틴, 숟가락 + 젓가락, 4세트", was:31720, now:12560, pct:60, wow:8190, wowLabel:"WOW 할인가", wowPct:74, reviews:"3,279", sold:"30%", ship:"내일(화) 도착", note:"국산 304스텐 수저 4세트, 세트당 2,000원꼴로 집들이·사무실 비치용으로 적합", img:"images/p09.jpg", url:"https://www.coupang.com/vp/products/7143428240?itemId=17943562422&vendorItemId=85101420670&lptag=AF2757752"},
-  {id:"p10", cat:"life", badge:"생활용품 · 골드박스", name:"오므론 자동 전자 혈압계, HEM-7156, 1개", was:120000, now:97750, pct:18, wow:87750, wowLabel:"WOW 할인가", wowPct:27, reviews:"9,999+", sold:"19%", ship:"내일(화) 도착", note:"가정용 자동 전자 혈압계 스테디셀러, 부모님 건강 선물로 수요가 꾸준한 모델", img:"images/p10.jpg", url:"https://www.coupang.com/vp/products/5750801397?itemId=9709828126&vendorItemId=76993682539&lptag=AF2757752"},
-  {id:"p11", cat:"tech", badge:"가전디지털 · 골드박스", name:"와이드뷰 FHD QLED 스마트 TV + 와이드무빙뷰 삼탠바이미 V3 세트, 101cm(40인치)", was:591000, now:369560, pct:37, wow:293560, wowLabel:"WOW 할인가", wowPct:50, reviews:"2,229", sold:"39%", ship:"내일(화) 도착", note:"40인치 QLED 스마트TV와 이동형 스탠드 세트, 원룸·자취방 TV 구성으로 가성비", img:"images/p11.jpg", url:"https://www.coupang.com/vp/products/8591108061?itemId=26710009336&vendorItemId=93681702842&lptag=AF2757752"},
-  {id:"p12", cat:"tech", badge:"가전디지털 · 골드박스", name:"QCY 에일리버즈 프로 HT10 무선 블루투스 이어폰, 보라색", was:36700, now:33030, pct:10, wow:13900, wowLabel:"WOW 할인가", wowPct:62, reviews:"934", sold:"64%", ship:"12/18(금) 도착 예정", note:"1만원대 무선 이어폰, 가성비 브랜드 QCY의 블루투스 이어폰", img:"images/p12.jpg", url:"https://www.coupang.com/vp/products/8068183880?itemId=29197041147&vendorItemId=96117594320&lptag=AF2757752"},
-  {id:"p13", cat:"tech", badge:"가전디지털 · 골드박스", name:"티피링크 타포 1080P Full HD 스마트 무선 배터리타입 자석형 Wi-Fi 보안 카메라 실외용, Tapo C400", was:74420, now:74350, pct:0, wow:56760, wowLabel:"WOW 가입 쿠폰가", wowPct:24, reviews:"397", sold:"44%", ship:"내일(화) 도착", note:"배터리 자석형 실외 홈캠, 정가 7만4천원대에서 와우 가입 쿠폰 적용 시 5만원대", img:"images/p13.jpg", url:"https://www.coupang.com/vp/products/9455025725?itemId=28131063438&vendorItemId=95086687457&lptag=AF2757752"},
-  {id:"p14", cat:"tech", badge:"가전디지털 · 골드박스", name:"홈플래닛 퀄컴 공식인증 QC3.0 36W 2포트 고속충전기 (18W+18W 동시 사용), 화이트", was:18900, now:8980, pct:52, wow:7990, wowLabel:"WOW 할인가", wowPct:58, reviews:"9,999+", sold:"17%", ship:"내일(화) 도착", note:"QC3.0 공식인증 36W 2포트 충전기, 8천원 이하로 듀얼 충전 구성", img:"images/p14.jpg", url:"https://www.coupang.com/vp/products/2195687832?itemId=3736102312&vendorItemId=71721290047&lptag=AF2757752"},
-  {id:"p15", cat:"beauty", badge:"패션/뷰티 · 골드박스", name:"닥터지 레드 블레미쉬 시카 수딩 크림, 50ml, 2개", was:68000, now:27600, pct:59, wow:21800, wowLabel:"WOW 할인가", wowPct:68, reviews:"9,999+", sold:"18%", ship:"내일(화) 도착", note:"민감성 피부용 시카 진정 크림 50ml 2개, 개당 1만원대 초반", img:"images/p15.jpg", url:"https://www.coupang.com/vp/products/8133102277?itemId=19073430021&vendorItemId=76144598855&lptag=AF2757752"},
-  {id:"p16", cat:"beauty", badge:"패션/뷰티 · 골드박스", name:"듀이트리 하이 아미노 올 클렌징 밀크, 200ml, 2개", was:38000, now:11790, pct:68, wow:10020, wowLabel:"WOW 할인가", wowPct:74, reviews:"9,999+", sold:"19%", ship:"내일(화) 도착", note:"저자극 아미노산 클렌징 밀크 200ml 2개, 1만원 초반 클렌징 대용량", img:"images/p16.jpg", url:"https://www.coupang.com/vp/products/7397036159?itemId=19168140872&vendorItemId=86286438141&lptag=AF2757752"},
-  {id:"p17", cat:"life", badge:"생활용품 · 골드박스", name:"케라시스 퍼퓸 샴푸 러블리 앤 로맨틱향, 980ml, 3개", was:29700, now:17250, pct:41, wow:12930, wowLabel:"WOW 할인가", wowPct:56, reviews:"9,999+", sold:"21%", ship:"내일(화) 도착", note:"980ml 대용량 샴푸 3개, 100ml당 440원꼴 샴푸 세트", img:"images/p17.jpg", url:"https://www.coupang.com/vp/products/7151994731?itemId=18626823963&vendorItemId=85762197486&lptag=AF2757752"},
-  {id:"p18", cat:"food", badge:"푸드 · 골드박스", name:"이디야 더 진한 스페셜 골드블렌드 커피믹스, 12g, 100개입, 1개", was:24900, now:19900, pct:20, wow:12930, wowLabel:"WOW 할인가", wowPct:48, reviews:"1,945", sold:"49%", ship:"내일(화) 도착", note:"이디야 골드블렌드 100입, 한 잔 129원꼴로 사무실 커피로 부담 없음", img:"images/p18.jpg", url:"https://www.coupang.com/vp/products/9617698135?itemId=28718153028&vendorItemId=95658737186&lptag=AF2757752"},
-  {id:"p19", cat:"life", badge:"생활용품 · 골드박스", name:"하기스 보송보송 팬티형 기저귀 공용, 4단계, 112매", was:54800, now:42000, pct:23, wow:33910, wowLabel:"WOW 할인가", wowPct:38, reviews:"9,999+", sold:"29%", ship:"내일(화) 도착", note:"하기스 팬티형 4단계 112매, 1매 303원꼴로 기저귀 정기 구매처로 적합", img:"images/p19.jpg", url:"https://www.coupang.com/vp/products/8449829217?itemId=29554238661&vendorItemId=80676447919&lptag=AF2757752"},
-  {id:"p20", cat:"kids", badge:"완구/문구/도서 · 골드박스", name:"아띠래빗 첫 놀이 학습책 마이 퍼니북 헝겁책", was:71000, now:43900, pct:38, wow:32900, wowLabel:"WOW 할인가", wowPct:54, reviews:"701", sold:"39%", ship:"내일(화) 도착", note:"첫 놀이 학습용 헝겁책, 돌·두돌 아기 크리스마스 선물 후보", img:"images/p20.jpg", url:"https://www.coupang.com/vp/products/7772401928?itemId=20986811016&vendorItemId=88472652287&lptag=AF2757752"}
+  {id:"p01", cat:"life", badge:"생활용품 · 골드박스", name:"코멧 순백 3겹 라벤더 바닐라 롤화장지, 30m, 30개입, 1개", was:19900, now:11990, pct:39, wow:10890, wowLabel:"WOW 할인가", wowPct:45, reviews:"9,999+", sold:"47%", stock:"", ship:"내일(화) 도착", note:"3겹 30m×30롤 대용량, WOW 기준 10m당 121원꼴로 매일 쓰는 생활필수품", img:"images/p01.jpg", url:"https://www.coupang.com/vp/products/261192458?itemId=816702952&vendorItemId=5077941266&lptag=AF2757752"},
+  {id:"p02", cat:"life", badge:"생활용품 · 골드박스", name:"르샤트라1802 인퓨전 초고농축 섬유유연제 피오니부케향 본품, 5.7L, 1개", was:36200, now:20700, pct:42, wow:12830, wowLabel:"WOW 할인가", wowPct:65, reviews:"9,999+", sold:"52%", stock:"", ship:"내일(화) 도착", note:"5.7L 초고농축 유연제, WOW 기준 100ml당 225원꼴로 대용량 리필 최저 수준", img:"images/p02.jpg", url:"https://www.coupang.com/vp/products/8367276124?itemId=16338439014&vendorItemId=83530330319&lptag=AF2757752"},
+  {id:"p03", cat:"life", badge:"생활용품 · 골드박스", name:"리큐 진한겔 하이브리드 드럼세탁기용 액상세제 플로럴 부케향 리필, 2.1L, 4개", was:35600, now:18900, pct:46, wow:11520, wowLabel:"WOW 할인가", wowPct:68, reviews:"9,999+", sold:"53%", stock:"", ship:"내일(화) 도착", note:"드럼 전용 2.1L 리필 4개(총 8.4L), WOW 기준 100ml당 137원꼴", img:"images/p03.jpg", url:"https://www.coupang.com/vp/products/7235489530?itemId=15028163821&vendorItemId=3116820081&lptag=AF2757752"},
+  {id:"p04", cat:"life", badge:"생활용품 · 골드박스", name:"케라시스 퍼퓸 샴푸 러블리 앤 로맨틱향, 980ml, 3개", was:29700, now:17010, pct:42, wow:12930, wowLabel:"WOW 할인가", wowPct:56, reviews:"9,999+", sold:"35%", stock:"", ship:"내일(화) 도착", note:"980ml 대용량 샴푸 3개, WOW 기준 100ml당 440원꼴로 온 가족용", img:"images/p04.jpg", url:"https://www.coupang.com/vp/products/7151994731?itemId=18626823963&vendorItemId=85762197486&lptag=AF2757752"},
+  {id:"p05", cat:"life", badge:"생활용품 · 골드박스", name:"하기스 보송보송 팬티형 기저귀 공용, 4단계, 112매", was:54800, now:42000, pct:23, wow:33910, wowLabel:"WOW 할인가", wowPct:38, reviews:"9,999+", sold:"41%", stock:"", ship:"내일(화) 도착", note:"팬티형 4단계 112매, WOW 기준 1매 303원꼴로 기저귀 정기 구매용", img:"images/p05.jpg", url:"https://www.coupang.com/vp/products/8449829217?itemId=29554238661&vendorItemId=80676447919&lptag=AF2757752"},
+  {id:"p06", cat:"life", badge:"생활용품 · 골드박스", name:"오므론 자동 전자 혈압계, HEM-7156, 1개", was:120000, now:97750, pct:18, wow:87750, wowLabel:"WOW 할인가", wowPct:27, reviews:"9,999+", sold:"42%", stock:"", ship:"내일(화) 도착", note:"가정용 전자 혈압계 스테디셀러, 판매 42% 진행된 부모님 건강 선물", img:"images/p06.jpg", url:"https://www.coupang.com/vp/products/5750801397?itemId=9709828126&vendorItemId=76993682539&lptag=AF2757752"},
+  {id:"p07", cat:"tech", badge:"가전디지털 · 골드박스", name:"프리티케어 무선 자동 물걸레 청소기 3in1 자동세척, WD01", was:389900, now:249900, pct:35, wow:199900, wowLabel:"WOW 할인가", wowPct:49, reviews:"288", sold:"73%", stock:"잔여 8개 · 품절임박", ship:"내일(화) 도착", note:"자동 물걸레 세척 3in1 무선 청소기, WOW 19.99만원 · 잔여 8개로 마감 임박", img:"images/p07.jpg", url:"https://www.coupang.com/vp/products/8879999311?itemId=25914851257&vendorItemId=92789801550&lptag=AF2757752"},
+  {id:"p08", cat:"tech", badge:"가전디지털 · 골드박스", name:"와이드뷰 FHD QLED 스마트 TV + 와이드무빙뷰 삼탠바이미 V3 세트, 101cm(40인치)", was:591000, now:369560, pct:37, wow:293560, wowLabel:"WOW 할인가", wowPct:50, reviews:"2,231", sold:"85%", stock:"", ship:"내일(화) 도착", note:"40인치 QLED 스마트TV + 이동형 스탠드 세트, 판매 85% 진행된 원룸 TV 구성", img:"images/p08.jpg", url:"https://www.coupang.com/vp/products/8591108061?itemId=26710009336&vendorItemId=93681702842&lptag=AF2757752"},
+  {id:"p09", cat:"tech", badge:"가전디지털 · 골드박스", name:"QCY 에일리 버즈 프로 세미 인이어 ANC 블루투스 이어폰, 블루, HT10", was:49500, now:32400, pct:34, wow:13900, wowLabel:"WOW 할인가", wowPct:72, reviews:"936", sold:"73%", stock:"", ship:"12/18(금) 도착 예정", note:"ANC 무선 이어폰이 WOW 13,900원(정가 대비 72%), 색상은 블루", img:"images/p09.jpg", url:"https://www.coupang.com/vp/products/8068183880?itemId=22699185797&vendorItemId=89734828627&lptag=AF2757752"},
+  {id:"p10", cat:"tech", badge:"가전디지털 · 골드박스", name:"홈플래닛 퀄컴 공식인증 QC3.0 36W 2포트 고속충전기 (18W+18W 동시 사용), 화이트, 1개", was:18900, now:8980, pct:52, wow:7990, wowLabel:"WOW 할인가", wowPct:58, reviews:"9,999+", sold:"35%", stock:"", ship:"내일(화) 도착", note:"QC3.0 공식인증 36W 2포트 충전기, WOW 7,990원으로 8천원 이하", img:"images/p10.jpg", url:"https://www.coupang.com/vp/products/2195687832?itemId=3736102312&vendorItemId=71721290047&lptag=AF2757752"},
+  {id:"p11", cat:"life", badge:"홈/키친 · 골드박스", name:"해피콜 인덕션 이든 냄비 세트 3개, 스투키그린, 편수 18cm + 양수 20cm + 곰솥 24cm, 1세트", was:423000, now:127000, pct:69, wow:84900, wowLabel:"WOW 할인가", wowPct:80, reviews:"853", sold:"30%", stock:"", ship:"내일(화) 도착", note:"인덕션 겸용 3종 세트, 정가 42.3만원대에서 WOW 8.49만원(정가 대비 80% 할인)", img:"images/p11.jpg", url:"https://www.coupang.com/vp/products/6344348969?itemId=2168111099&vendorItemId=70166249441&lptag=AF2757752"},
+  {id:"p12", cat:"life", badge:"홈/키친 · 골드박스", name:"해피콜 플라즈마 IH 후라이팬, 28cm, 1개", was:122300, now:37900, pct:69, wow:24900, wowLabel:"WOW 할인가", wowPct:80, reviews:"9,999+", sold:"33%", stock:"", ship:"내일(화) 도착", note:"플라즈마 코팅 IH 인덕션 겸용 28cm, WOW 24,900원(정가 대비 80% 할인)", img:"images/p12.jpg", url:"https://www.coupang.com/vp/products/7104562512?itemId=26631927607&vendorItemId=3035606912&lptag=AF2757752"},
+  {id:"p13", cat:"life", badge:"홈/키친 · 골드박스", name:"윌리브 국산 304스텐 수저세트, 스마트샤틴, 숟가락 + 젓가락, 4세트", was:31720, now:12560, pct:60, wow:8190, wowLabel:"WOW 할인가", wowPct:74, reviews:"3,281", sold:"52%", stock:"", ship:"내일(화) 도착", note:"국산 304스텐 수저 4세트, WOW 기준 세트당 2,048원꼴로 집들이·사무실 비치용", img:"images/p13.jpg", url:"https://www.coupang.com/vp/products/7143428240?itemId=17943562422&vendorItemId=85101420670&lptag=AF2757752"},
+  {id:"p14", cat:"life", badge:"홈/키친 · 골드박스", name:"아망떼 소울메이트 장모 극세사 침대패드, 베이지", was:49000, now:27920, pct:43, wow:20940, wowLabel:"WOW 할인가", wowPct:57, reviews:"4,018", sold:"93%", stock:"", ship:"내일(화) 도착", note:"겨울 장모 극세사 침대패드(베이지), 판매 93%로 마감 임박", img:"images/p14.jpg", url:"https://www.coupang.com/vp/products/6764152921?itemId=24142932226&vendorItemId=91161810253&lptag=AF2757752"},
+  {id:"p15", cat:"food", badge:"푸드 · 골드박스", name:"이디야 더 진한 스페셜 골드블렌드 커피믹스, 12g, 100개입, 1개", was:24900, now:19900, pct:20, wow:12930, wowLabel:"WOW 할인가", wowPct:48, reviews:"1,957", sold:"91%", stock:"", ship:"내일(화) 도착", note:"골드블렌드 100입, WOW 기준 한 잔 129원꼴 · 판매 91%로 마감 임박", img:"images/p15.jpg", url:"https://www.coupang.com/vp/products/9617698135?itemId=28718153028&vendorItemId=95658737186&lptag=AF2757752"},
+  {id:"p16", cat:"food", badge:"푸드 · 골드박스", name:"완전두유 검은콩 17곡 고칼슘, 190ml, 60개", was:38400, now:23500, pct:38, wow:18800, wowLabel:"WOW 할인가", wowPct:51, reviews:"9,999+", sold:"47%", stock:"", ship:"내일(화) 도착", note:"검은콩·17곡 두유 190ml 60팩, WOW 기준 100ml당 165원꼴 아침 대용", img:"images/p16.jpg", url:"https://www.coupang.com/vp/products/7925691039?itemId=22490850926&vendorItemId=88836699384&lptag=AF2757752"},
+  {id:"p17", cat:"food", badge:"푸드 · 골드박스", name:"뉴트리디데이 프리미엄 마그네슘 400, 90정, 1개", was:21500, now:10900, pct:49, wow:8720, wowLabel:"WOW 할인가", wowPct:59, reviews:"9,999+", sold:"40%", stock:"", ship:"내일(화) 도착", note:"마그네슘 400 90정, WOW 8,720원으로 1정당 97원꼴", img:"images/p17.jpg", url:"https://www.coupang.com/vp/products/9221655436?itemId=27250669478&vendorItemId=76228037698&lptag=AF2757752"},
+  {id:"p18", cat:"beauty", badge:"패션/뷰티 · 골드박스", name:"닥터지 레드 블레미쉬 시카 수딩 크림, 50ml, 2개", was:68000, now:27600, pct:59, wow:21800, wowLabel:"WOW 할인가", wowPct:68, reviews:"9,999+", sold:"29%", stock:"", ship:"내일(화) 도착", note:"민감성 피부용 시카 진정 크림 50ml 2개, WOW 기준 10ml당 2,180원꼴", img:"images/p18.jpg", url:"https://www.coupang.com/vp/products/8133102277?itemId=19073430021&vendorItemId=76144598855&lptag=AF2757752"},
+  {id:"p19", cat:"beauty", badge:"패션/뷰티 · 골드박스", name:"듀이트리 하이 아미노 올 클렌징 밀크, 200ml, 2개", was:38000, now:11790, pct:68, wow:10020, wowLabel:"WOW 할인가", wowPct:74, reviews:"9,999+", sold:"35%", stock:"", ship:"내일(화) 도착", note:"아미노산 클렌징 밀크 200ml 2개, WOW 10,020원(정가 대비 74% 할인)", img:"images/p19.jpg", url:"https://www.coupang.com/vp/products/7397036159?itemId=19168140872&vendorItemId=86286438141&lptag=AF2757752"},
+  {id:"p20", cat:"kids", badge:"완구/문구/도서 · 골드박스", name:"아띠래빗 첫 놀이 학습책 마이 퍼니북 헝겁책, 레드(일상놀이)", was:71000, now:43900, pct:38, wow:32900, wowLabel:"WOW 할인가", wowPct:54, reviews:"702", sold:"54%", stock:"2,495원 캐시 적립", ship:"내일(화) 도착", note:"돌·두돌 첫 놀이 헝겁책, WOW 32,900원에 2,495원 캐시 적립", img:"images/p20.jpg", url:"https://www.coupang.com/vp/products/7772401928?itemId=20986811016&vendorItemId=88472652287&lptag=AF2757752"}
 ];
 
 const won = n => n.toLocaleString('ko-KR') + "원";
@@ -270,6 +277,8 @@ function card(it){
       <div class="bar"><span class="knob" style="left:${pos}%"></span></div>
       <div class="bar-ends"><span>정가 ${won(it.was)}</span><span>지금 ${won(it.now)}</span></div>
     </div>` : '';
+  const stock = it.stock ? `
+        <p class="stock">🔥 ${it.stock}</p>` : '';
   return `
   <article class="card">
     <div class="top">
@@ -282,7 +291,7 @@ function card(it){
           <span class="now">${won(it.now)}</span>
           <span class="was">${won(it.was)}</span>
         </div>
-        <p class="wow"><b>${it.wowLabel}</b> ${won(it.wow)} <span>정가 대비 ${it.wowPct}%</span></p>
+        <p class="wow"><b>${it.wowLabel}</b> ${won(it.wow)} <span>정가 대비 ${it.wowPct}%</span></p>${stock}
       </div>
     </div>
 ${bar}
@@ -345,7 +354,7 @@ document.getElementById('refresh').onclick = (e) => {
 
 renderChips();
 render();
-document.getElementById('stamp').textContent = `${STAMP} 기준 · 가격·재고는 실시간으로 바뀝니다`;
+document.getElementById('stamp').textContent = `${STAMP} 기준 · 골드박스 ${ENDS} 종료 예정 · 가격·재고는 실시간으로 바뀝니다`;
 </script>
 </body>
 </html>
