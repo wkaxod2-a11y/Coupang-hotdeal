@@ -32,6 +32,8 @@ TIPS = {
     "R28": "AI 디저트 이미지 5장이나 20~40초 영상. 인스타 공개 게시가 전제라 계정부터.",
     "R29": "공지 본문에 설문 폼이 붙어 있어 로그인 없이 바로 제출. 보유 고객 인증 필요 없는 이벤트2예요.",
     "R30": "구글폼 4페이지, 주관식 3문항 포함 약 5분. 로그인 없이 제출되고 30명 추첨.",
+    "R31": "13문항 객관식 위주, 회원가입 없이 구글폼 제출. 12/24(목) 발표, 300명 추첨.",
+    "R32": "네이버폼에서 관광 퀴즈 6문항 정답 + 설문. 로그인·본인인증 없이 3~4분, 타지역도 응모 가능해요.",
 }
 
 CAT_LABEL = {"event": "이벤트", "contest": "공모전"}
@@ -71,6 +73,7 @@ def main():
             "bigContest": t.get("cat") == "contest" and int(t.get("top_prize_won") or 0) >= 1000000,
             "tip": TIPS.get(t.get("id")) or short(t.get("note", "")),
             "url": t.get("url", ""),
+            "src": t.get("src", ""),
             "ev": float(t.get("ev_score") or 0),
         })
     items.sort(key=lambda x: (x["deadline"], -x["ev"]))
@@ -171,6 +174,7 @@ def main():
     font-size:13px; font-weight:700; color:var(--ink2); line-height:1.45; letter-spacing:-.2px;
   }
   .tip{margin:0 0 13px; font-size:13px; color:var(--ink2); line-height:1.5; letter-spacing:-.2px;}
+  .src{display:inline-block; margin:-5px 0 12px; font-size:12px; font-weight:700; color:var(--muted); text-decoration:underline; text-underline-offset:2px; letter-spacing:-.2px;}
   .crow{display:flex; align-items:center; gap:9px;}
   .deadline{flex:1; min-width:0; font-size:12.5px; font-weight:700; color:var(--muted); letter-spacing:-.2px;}
   .go{
@@ -261,6 +265,7 @@ function card(i){
     <h2 class="title">${i.title}</h2>
     <p class="prize">🎁 ${i.prize}</p>
     <p class="tip">${i.tip}</p>
+    ${i.src ? `<a class="src" href="${i.src}" target="_blank" rel="noopener">공고 원문 보기 →</a>` : ''}
     <div class="crow">
       <span class="deadline">~${i.deadlineLabel} 마감</span>
       <a class="go" href="${i.url}" target="_blank" rel="noopener">바로 참여하기 →</a>
