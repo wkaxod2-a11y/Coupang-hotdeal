@@ -318,6 +318,52 @@ html, body {
   display: none;
 }
 
+/* Top fixed deal banner — separate header bar above the HUD */
+.deal-bar {
+  flex-shrink: 0;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 212, 59, 0.55);
+  background: linear-gradient(90deg, #1B170B 0%, #2C2310 50%, #1B170B 100%);
+  box-shadow: 0 0 14px rgba(255, 212, 59, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.deal-bar:active {
+  transform: scale(0.98);
+  background: linear-gradient(90deg, #2C2310 0%, #3A2F15 50%, #2C2310 100%);
+}
+
+.deal-bar-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deal-bar-ad {
+  flex-shrink: 0;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 212, 59, 0.4);
+  color: var(--muted);
+  background: rgba(255, 212, 59, 0.08);
+  letter-spacing: 0.4px;
+}
+
 .primary-btn {
   width: 100%;
   max-width: 180px;
@@ -437,6 +483,11 @@ html, body {
 </head>
 <body>
 <div class="app">
+  <a class="deal-bar" href="https://moneystudylab.com/deals/" rel="noopener" aria-label="광고 · 오늘의 쿠팡 특가 보러가기">
+    <span class="deal-bar-text">🔥 오늘의 쿠팡 특가 보러가기 →</span>
+    <span class="deal-bar-ad">AD</span>
+  </a>
+
   <header class="hud">
     <div class="hud-brand">
       <div class="title">HARDCORE</div>
