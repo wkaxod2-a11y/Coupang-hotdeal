@@ -139,6 +139,22 @@ def main():
   }
   .banner.bottom{margin:20px 0 0;}
   .banner:active{transform:translateY(1px);}
+  /* pickle invite */
+  .invite{
+    display:block; text-decoration:none; margin:18px 0 0; padding:16px 16px 15px; border-radius:16px;
+    background:linear-gradient(135deg,#eef4ff,#e3edff); border:1.5px solid #c6d8ff; color:#16346b;
+    box-shadow:0 4px 14px rgba(37,99,235,.14); transition:transform .15s ease;
+  }
+  .invite:active{transform:translateY(1px);}
+  .invite .i-top{display:flex; align-items:center; gap:8px;}
+  .invite .i-ico{font-size:20px; line-height:1;}
+  .invite .i-t{font-size:15px; font-weight:900; letter-spacing:-.45px;}
+  .invite .i-s{display:block; margin-top:5px; font-size:12.5px; font-weight:700; color:#4166a8; letter-spacing:-.3px; line-height:1.5;}
+  .invite .i-btn{display:inline-block; margin-top:11px; padding:10px 16px; border-radius:11px; background:#2563eb; color:#fff; font-size:13.5px; font-weight:800; letter-spacing:-.3px;}
+  @media (prefers-color-scheme: dark){
+    .invite{background:linear-gradient(135deg,#16233c,#1b2c4a); border-color:#2e4670; color:#dbe7ff; box-shadow:none;}
+    .invite .i-s{color:#9fb8e6;}
+  }
 
   .head h1{margin:2px 0 0; font-size:22px; font-weight:900; letter-spacing:-.8px;}
   .head .sub{margin:8px 0 0; color:var(--ink2); font-size:13.5px; font-weight:600; letter-spacing:-.2px;}
@@ -218,6 +234,12 @@ def main():
   <div class="list" id="list"></div>
 
   <a class="banner bottom" href="../">🔥 오늘의 쿠팡특가 20선 보기</a>
+
+  <a class="invite" href="https://pickle.com/i/JNW3FB3MDTJT" target="_blank" rel="noopener" id="pickle-invite">
+    <span class="i-top"><span class="i-ico">🤖</span><span class="i-t">나만의 AI 비서, 피클(Pickle)에 초대해요</span></span>
+    <span class="i-s">서로의 피클끼리 이야기하고 매일 루틴을 맡겨 보세요</span>
+    <span class="i-btn">피클 무료로 시작하기 →</span>
+  </a>
 
   <p class="foot">
     <strong>응모 전 확인</strong> · 마감일·경품·인증 방식은 각 기관 공고 기준이고 바뀔 수 있어요.
